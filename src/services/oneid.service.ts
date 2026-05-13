@@ -7,8 +7,8 @@ export class OneIdService {
   static getAuthorizationUrl(state: string): string {
     const params = new URLSearchParams({
       response_type: "one_code",
-      client_id: env.oneId.clientId,
-      redirect_uri: env.oneId.redirectUri,
+      client_id: env.oneId.client_id,
+      redirect_uri: env.oneId.redirect_uri,
       scope: env.oneId.scope,
       state
     });
@@ -21,10 +21,10 @@ export class OneIdService {
       env.oneId.authUrl,
       qs.stringify({
         grant_type: "one_authorization_code",
-        client_id: env.oneId.clientId,
-        client_secret: env.oneId.clientSecret,
+        client_id: env.oneId.client_id,
+        client_secret: env.oneId.client_secret,
         code,
-        redirect_uri: env.oneId.redirectUri
+        redirect_uri: env.oneId.redirect_uri
       }),
       {
         headers: {
@@ -42,8 +42,8 @@ export class OneIdService {
       env.oneId.authUrl,
       qs.stringify({
         grant_type: "one_access_token_identify",
-        client_id: env.oneId.clientId,
-        client_secret: env.oneId.clientSecret,
+        client_id: env.oneId.client_id,
+        client_secret: env.oneId.client_secret,
         access_token: accessToken,
         scope: env.oneId.scope
       }),
@@ -63,8 +63,8 @@ export class OneIdService {
       env.oneId.authUrl,
       qs.stringify({
         grant_type: "one_log_out",
-        client_id: env.oneId.clientId,
-        client_secret: env.oneId.clientSecret,
+        client_id: env.oneId.client_id,
+        client_secret: env.oneId.client_secret,
         access_token: accessToken,
         scope: env.oneId.scope
       }),

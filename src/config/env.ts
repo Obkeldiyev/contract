@@ -20,9 +20,9 @@ export const env = {
 
   oneId: {
     authUrl: required("ONEID_AUTH_URL"),
-    clientId: required("ONEID_CLIENT_ID"),
-    clientSecret: required("ONEID_CLIENT_SECRET"),
+    client_id: required("ONEID_CLIENT_ID"),
+    client_secret: required("ONEID_CLIENT_SECRET"),
     scope: required("ONEID_SCOPE"),
-    redirectUri: required("ONEID_REDIRECT_URI")
+    redirect_uri: required("ONEID_REDIRECT_URI")
   }
 };
